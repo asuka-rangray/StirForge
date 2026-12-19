@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" Project="Win32" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="StirForge.vcxproj" Id="5b3e8c2a-6f1d-4c7e-9a42-1d0e7b3f5a01" />
+  <Folder Name="/tools/">
+    <Project Path="tools/MakeChm.vcxproj" Id="5b3e8c2a-6f1d-4c7e-9a42-1d0e7b3f5a02" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/core_test.vcxproj" Id="5b3e8c2a-6f1d-4c7e-9a42-1d0e7b3f5a03" />
+  </Folder>
+</Solution>

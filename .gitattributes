@@ -1,0 +1,28 @@
+# テキストはリポジトリ内では LF で保存し、取り出すときは CRLF にする
+# (Visual Studio のリソース・プロジェクトや PowerShell 5.1 のスクリプトを Windows の改行で扱うため)
+* text=auto eol=crlf
+
+# ソース・設定・ヘルプ
+*.cpp      text eol=crlf
+*.h        text eol=crlf
+*.rc       text eol=crlf
+*.manifest text eol=crlf
+*.vcxproj  text eol=crlf
+*.filters  text eol=crlf
+*.slnx     text eol=crlf
+*.ps1      text eol=crlf
+*.htm      text eol=crlf
+*.css      text eol=crlf
+*.hhc      text eol=crlf
+*.hhk      text eol=crlf
+*.txt      text eol=crlf
+*.def      text eol=crlf
+*.md       text eol=crlf
+
+# バイナリ (改行の変換も差分の表示もしない)
+*.bmp binary
+*.ico binary
+*.chm binary
+*.exe binary
+*.7z  binary
+*.kdf binary

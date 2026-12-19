@@ -1,0 +1,79 @@
+// Struct.def - structure definitions for the structure editor (構造体編集)
+// Syntax is compatible with the original Stirling 1.31:
+//   struct NAME { TYPE member; TYPE a, b; TYPE arr[N]; TYPE mat[N][M]; OTHER nested; };
+// TYPE: char BYTE short WORD long DWORD float double (or another struct name)
+// Values are read with the document's byte order (設定 > バイトオーダー).
+
+struct BITMAPFILEHEADER {
+    WORD  bfType;
+    DWORD bfSize;
+    WORD  bfReserved1;
+    WORD  bfReserved2;
+    DWORD bfOffBits;
+};
+
+struct BITMAPINFOHEADER {
+    DWORD biSize;
+    long  biWidth;
+    long  biHeight;
+    WORD  biPlanes;
+    WORD  biBitCount;
+    DWORD biCompression;
+    DWORD biSizeImage;
+    long  biXPelsPerMeter;
+    long  biYPelsPerMeter;
+    DWORD biClrUsed;
+    DWORD biClrImportant;
+};
+
+struct BITMAPFILE {
+    BITMAPFILEHEADER fh;
+    BITMAPINFOHEADER ih;
+};
+
+/* MS-DOS / PE headers */
+struct IMAGE_DOS_HEADER {
+    WORD e_magic, e_cblp, e_cp, e_crlc, e_cparhdr, e_minalloc, e_maxalloc;
+    WORD e_ss, e_sp, e_csum, e_ip, e_cs, e_lfarlc, e_ovno;
+    WORD e_res[4];
+    WORD e_oemid, e_oeminfo;
+    WORD e_res2[10];
+    long e_lfanew;
+};
+
+struct IMAGE_FILE_HEADER {
+    WORD  Machine;
+    WORD  NumberOfSections;
+    DWORD TimeDateStamp;
+    DWORD PointerToSymbolTable;
+    DWORD NumberOfSymbols;
+    WORD  SizeOfOptionalHeader;
+    WORD  Characteristics;
+};
+
+struct IMAGE_SECTION_HEADER {
+    char  Name[8];
+    DWORD VirtualSize;
+    DWORD VirtualAddress;
+    DWORD SizeOfRawData;
+    DWORD PointerToRawData;
+    DWORD PointerToRelocations;
+    DWORD PointerToLinenumbers;
+    WORD  NumberOfRelocations;
+    WORD  NumberOfLinenumbers;
+    DWORD Characteristics;
+};
+
+struct WAVE_HEADER {
+    char  riff[4];
+    DWORD size;
+    char  wave[4];
+    char  fmt[4];
+    DWORD fmtSize;
+    WORD  formatTag;
+    WORD  channels;
+    DWORD samplesPerSec;
+    DWORD avgBytesPerSec;
+    WORD  blockAlign;
+    WORD  bitsPerSample;
+};

@@ -1,0 +1,18 @@
+# ビルドの中間ファイルと成果物 (Setting.ini・配布用アーカイブもここにできる)
+/obj/
+/out/
+
+# Visual Studio のユーザー別ファイル
+/.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# 公開しない作業メモ
+/Analyze/
+
+# 実行時に作られる設定ファイル (利用履歴を含む)
+Setting.ini
+
+# オリジナルのヘルプを移植したページ (公開しない。書き直すときの参考用)
+/help_original/

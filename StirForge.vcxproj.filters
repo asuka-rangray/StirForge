@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="help" />
+    <Filter Include="src" />
+    <Filter Include="src\core" />
+    <Filter Include="src\dialogs" />
+    <Filter Include="src\resources" />
+    <Filter Include="src\settings" />
+    <Filter Include="src\view" />
+    <Filter Include="src\window" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Main.cpp"><Filter>src</Filter></ClCompile>
+    <ClCompile Include="src\core\Charset.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\core\Document.cpp"><Filter>src\core</Filter></ClCompile>
+    <ClCompile Include="src\settings\BarTable.cpp"><Filter>src\settings</Filter></ClCompile>
+    <ClCompile Include="src\settings\KeyMap.cpp"><Filter>src\settings</Filter></ClCompile>
+    <ClCompile Include="src\settings\KeyTable.cpp"><Filter>src\settings</Filter></ClCompile>
+    <ClCompile Include="src\settings\Settings.cpp"><Filter>src\settings</Filter></ClCompile>
+    <ClCompile Include="src\window\Frame.cpp"><Filter>src\window</Filter></ClCompile>
+    <ClCompile Include="src\window\Panes.cpp"><Filter>src\window</Filter></ClCompile>
+    <ClCompile Include="src\window\StructEdit.cpp"><Filter>src\window</Filter></ClCompile>
+    <ClCompile Include="src\view\HexView.cpp"><Filter>src\view</Filter></ClCompile>
+    <ClCompile Include="src\dialogs\Bgrep.cpp"><Filter>src\dialogs</Filter></ClCompile>
+    <ClCompile Include="src\dialogs\Dialogs.cpp"><Filter>src\dialogs</Filter></ClCompile>
+    <ClCompile Include="src\dialogs\DialogTheme.cpp"><Filter>src\dialogs</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\core\App.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\core\Document.h"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\core\EbcdicTables.inc"><Filter>src\core</Filter></ClInclude>
+    <ClInclude Include="src\settings\BarTable.h"><Filter>src\settings</Filter></ClInclude>
+    <ClInclude Include="src\settings\KeyMap.h"><Filter>src\settings</Filter></ClInclude>
+    <ClInclude Include="src\window\Frame.h"><Filter>src\window</Filter></ClInclude>
+    <ClInclude Include="src\dialogs\DialogTheme.h"><Filter>src\dialogs</Filter></ClInclude>
+    <ClInclude Include="src\view\HexView.h"><Filter>src\view</Filter></ClInclude>
+    <ClInclude Include="src\resources\resource.h"><Filter>src\resources</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="src\resources\StirForge.ico"><Filter>src\resources</Filter></Image>
+    <Image Include="src\resources\Doc.ico"><Filter>src\resources</Filter></Image>
+    <Image Include="src\resources\toolbar.bmp"><Filter>src\resources</Filter></Image>
+    <Image Include="src\resources\toolbar_color.bmp"><Filter>src\resources</Filter></Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="src\resources\StirForge.manifest"><Filter>src\resources</Filter></Manifest>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="help\new.htm"><Filter>help</Filter></None>
+    <None Include="help\StirForge.hhc"><Filter>help</Filter></None>
+    <None Include="help\StirForge.hhk"><Filter>help</Filter></None>
+    <None Include="help\style.css"><Filter>help</Filter></None>
+    <None Include="help\t000.htm"><Filter>help</Filter></None>
+    <None Include="help\t001.htm"><Filter>help</Filter></None>
+    <None Include="help\t002.htm"><Filter>help</Filter></None>
+    <None Include="help\t003.htm"><Filter>help</Filter></None>
+    <None Include="help\t004.htm"><Filter>help</Filter></None>
+    <None Include="help\t005.htm"><Filter>help</Filter></None>
+    <None Include="help\t006.htm"><Filter>help</Filter></None>
+    <None Include="help\t007.htm"><Filter>help</Filter></None>
+    <None Include="help\t008.htm"><Filter>help</Filter></None>
+    <None Include="help\t009.htm"><Filter>help</Filter></None>
+    <None Include="help\t010.htm"><Filter>help</Filter></None>
+    <None Include="help\t011.htm"><Filter>help</Filter></None>
+    <None Include="help\t012.htm"><Filter>help</Filter></None>
+    <None Include="help\t013.htm"><Filter>help</Filter></None>
+    <None Include="help\t014.htm"><Filter>help</Filter></None>
+    <None Include="help\t015.htm"><Filter>help</Filter></None>
+    <None Include="help\t016.htm"><Filter>help</Filter></None>
+    <None Include="help\t017.htm"><Filter>help</Filter></None>
+    <None Include="help\t018.htm"><Filter>help</Filter></None>
+    <None Include="help\t019.htm"><Filter>help</Filter></None>
+    <None Include="help\t020.htm"><Filter>help</Filter></None>
+    <None Include="help\t021.htm"><Filter>help</Filter></None>
+    <None Include="help\t022.htm"><Filter>help</Filter></None>
+    <None Include="help\t023.htm"><Filter>help</Filter></None>
+    <None Include="help\t024.htm"><Filter>help</Filter></None>
+    <None Include="help\t025.htm"><Filter>help</Filter></None>
+    <None Include="help\t026.htm"><Filter>help</Filter></None>
+    <None Include="help\t027.htm"><Filter>help</Filter></None>
+    <None Include="help\t028.htm"><Filter>help</Filter></None>
+    <None Include="help\t029.htm"><Filter>help</Filter></None>
+    <None Include="help\t030.htm"><Filter>help</Filter></None>
+    <None Include="help\t031.htm"><Filter>help</Filter></None>
+    <None Include="help\t032.htm"><Filter>help</Filter></None>
+    <None Include="help\t033.htm"><Filter>help</Filter></None>
+    <None Include="help\t034.htm"><Filter>help</Filter></None>
+    <None Include="help\t035.htm"><Filter>help</Filter></None>
+    <None Include="help\t036.htm"><Filter>help</Filter></None>
+    <None Include="help\t037.htm"><Filter>help</Filter></None>
+    <None Include="help\t038.htm"><Filter>help</Filter></None>
+    <None Include="help\t039.htm"><Filter>help</Filter></None>
+    <None Include="help\t040.htm"><Filter>help</Filter></None>
+    <None Include="help\t041.htm"><Filter>help</Filter></None>
+    <None Include="help\t042.htm"><Filter>help</Filter></None>
+    <None Include="help\t043.htm"><Filter>help</Filter></None>
+    <None Include="help\t044.htm"><Filter>help</Filter></None>
+    <None Include="help\t045.htm"><Filter>help</Filter></None>
+    <None Include="help\t046.htm"><Filter>help</Filter></None>
+    <None Include="help\t047.htm"><Filter>help</Filter></None>
+    <None Include="help\terms.htm"><Filter>help</Filter></None>
+    <None Include="help\title.txt"><Filter>help</Filter></None>
+    <None Include="Struct.def" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\resources\StirForge.rc"><Filter>src\resources</Filter></ResourceCompile>
+  </ItemGroup>
+</Project>

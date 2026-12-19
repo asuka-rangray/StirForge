@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta http-equiv="Content-Type" content="text/html; charset=shift_jis">
+</HEAD>
+<BODY>
+<UL>
+  <LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="StirForge ヘルプ">
+    <param name="Name" value="StirForge ヘルプ">
+    <param name="Local" value="index.htm">
+    </OBJECT>
+  <LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="オリジナルからの変更点">
+    <param name="Name" value="オリジナルからの変更点">
+    <param name="Local" value="new.htm">
+    </OBJECT>
+  <LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="ライセンス・免責">
+    <param name="Name" value="ライセンス・免責">
+    <param name="Local" value="license.htm">
+    </OBJECT>
+  <LI> <OBJECT type="text/sitemap">
+    <param name="Name" value="変更履歴">
+    <param name="Name" value="変更履歴">
+    <param name="Local" value="history.htm">
+    </OBJECT>
+</UL>
+</BODY>
+</HTML>

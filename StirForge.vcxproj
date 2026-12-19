@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32"><Configuration>Debug</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32"><Configuration>Release</Configuration><Platform>Win32</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <ProjectGuid>{5B3E8C2A-6F1D-4C7E-9A42-1D0E7B3F5A01}</ProjectGuid>
+    <RootNamespace>StirForge</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <!-- 成果物: out\<Platform>\<Configuration>\（StirForge.exe・StirForge.chm・Struct.def）、中間ファイル: obj\ -->
+    <OutDir>$(MSBuildThisFileDirectory)out\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(MSBuildThisFileDirectory)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ConformanceMode>true</ConformanceMode>
+      <!-- src は機能別のフォルダに分かれている。#include "Frame.h" のようにファイル名だけで参照できるようにする -->
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)src\core;$(MSBuildThisFileDirectory)src\settings;$(MSBuildThisFileDirectory)src\window;$(MSBuildThisFileDirectory)src\view;$(MSBuildThisFileDirectory)src\dialogs;$(MSBuildThisFileDirectory)src\resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 /Brepro %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <!-- PDB は作らない。/Brepro: 時刻などビルド環境に依存する値を EXE に埋め込まない -->
+      <DebugInformationFormat>None</DebugInformationFormat>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/c65001 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory)src\core;$(MSBuildThisFileDirectory)src\settings;$(MSBuildThisFileDirectory)src\window;$(MSBuildThisFileDirectory)src\view;$(MSBuildThisFileDirectory)src\dialogs;$(MSBuildThisFileDirectory)src\resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <!-- PDB は作らない。/EMITTOOLVERSIONINFO:NO: コンパイラのバージョン情報 (Rich ヘッダ) を入れない。/Brepro: タイムスタンプを入れない -->
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <AdditionalOptions>/EMITTOOLVERSIONINFO:NO /Brepro %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>comctl32.lib;comdlg32.lib;shlwapi.lib;imm32.lib;ole32.lib;shell32.lib;gdi32.lib;user32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- 配布しやすいよう CRT は静的リンク (/MT) -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <!-- 増分 LTCG は .iobj/.ipdb を作るので使わない -->
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Main.cpp: エントリーポイント (wWinMain) / core: データ・文字コード / settings: 設定・キー割り当て・ツールバー定義 / window: メインウィンドウとペイン /
+       view: 16 進表示ウィンドウ / dialogs: ダイアログ / resources: リソース -->
+  <ItemGroup>
+    <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\core\Charset.cpp" />
+    <ClCompile Include="src\core\Document.cpp" />
+    <ClCompile Include="src\settings\BarTable.cpp" />
+    <ClCompile Include="src\settings\KeyMap.cpp" />
+    <ClCompile Include="src\settings\KeyTable.cpp" />
+    <ClCompile Include="src\settings\Settings.cpp" />
+    <ClCompile Include="src\window\Frame.cpp" />
+    <ClCompile Include="src\window\Panes.cpp" />
+    <ClCompile Include="src\window\StructEdit.cpp" />
+    <ClCompile Include="src\view\HexView.cpp" />
+    <ClCompile Include="src\dialogs\Bgrep.cpp" />
+    <ClCompile Include="src\dialogs\Dialogs.cpp" />
+    <ClCompile Include="src\dialogs\DialogTheme.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\core\App.h" />
+    <ClInclude Include="src\core\Document.h" />
+    <ClInclude Include="src\core\EbcdicTables.inc" />
+    <ClInclude Include="src\settings\BarTable.h" />
+    <ClInclude Include="src\settings\KeyMap.h" />
+    <ClInclude Include="src\window\Frame.h" />
+    <ClInclude Include="src\dialogs\DialogTheme.h" />
+    <ClInclude Include="src\view\HexView.h" />
+    <ClInclude Include="src\resources\resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\resources\StirForge.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="src\resources\StirForge.ico" />
+    <Image Include="src\resources\Doc.ico" />
+    <Image Include="src\resources\toolbar.bmp" />
+    <Image Include="src\resources\toolbar_color.bmp" />
+    <Manifest Include="src\resources\StirForge.manifest"><ExcludedFromBuild>true</ExcludedFromBuild></Manifest>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- ヘルプの原稿（変更すると StirForge.chm を作り直す） -->
+    <HelpSource Include="help\*.htm;help\*.css;help\*.hhc;help\*.hhk;help\title.txt" />
+    <None Include="@(HelpSource)" />
+    <None Include="Struct.def" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- CHM 作成ツールを先にビルドする（リンクはしない） -->
+    <ProjectReference Include="tools\MakeChm.vcxproj">
+      <Project>{5B3E8C2A-6F1D-4C7E-9A42-1D0E7B3F5A02}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <!-- ビルド後: help\*.htm から目次・索引を作り直し、help\ から StirForge.chm を生成し、Struct.def をコピー -->
+  <PropertyGroup>
+    <MakeChmExe>$(OutDir)tools\MakeChm.exe</MakeChmExe>
+    <MakeHelpTocScript>$(MSBuildThisFileDirectory)tools\MakeHelpToc.ps1</MakeHelpTocScript>
+  </PropertyGroup>
+  <ItemGroup>
+    <HelpPage Include="help\*.htm" />
+  </ItemGroup>
+  <!-- 目次 (StirForge.hhc) と索引 (StirForge.hhk) は help\*.htm かスクリプトが更新されたときだけ作り直す -->
+  <Target Name="StirForgeHelpToc" Inputs="@(HelpPage);$(MakeHelpTocScript)" Outputs="help\StirForge.hhc;help\StirForge.hhk">
+    <Exec Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MakeHelpTocScript)&quot; -HelpDir &quot;$(MSBuildThisFileDirectory)help&quot;" />
+  </Target>
+  <Target Name="StirForgeHelp" AfterTargets="Build" DependsOnTargets="StirForgeHelpToc" Inputs="@(HelpSource);$(MakeChmExe)" Outputs="$(OutDir)StirForge.chm">
+    <Exec Command="&quot;$(MakeChmExe)&quot; &quot;$(MSBuildThisFileDirectory)help&quot; &quot;$(OutDir)StirForge.chm&quot; /default index.htm /toc StirForge.hhc /index StirForge.hhk /lcid 0x0411" />
+  </Target>
+  <Target Name="StirForgeCopyFiles" AfterTargets="Build">
+    <Copy SourceFiles="Struct.def" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
